@@ -437,3 +437,126 @@
 
 //     return 0;
 // }
+
+// #include <iostream>
+// #include <fstream>
+// using namespace std;
+
+// int main()
+// {
+//     int n;
+//     cout << "Сколько чисел записать в файл: ";
+//     cin >> n;
+
+//     // Создание файла f
+//     ofstream fout("f.txt");
+//     cout << "Введите " << n << " целых чисел:\n";
+//     for (int i = 0; i < n; i++)
+//     {
+//         int x;
+//         cin >> x;
+//         fout << x << " ";
+//     }
+//     fout.close();
+
+//     // Чтение файла f и подсчёт
+//     ifstream fin("f.txt");
+//     if (!fin)
+//     {
+//         cout << "Не удалось открыть файл" << endl;
+//         return 1;
+//     }
+
+//     int x, count = 0;
+//     while (fin >> x)
+//     {
+//         if (x % 4 == 2 || x % 4 == -2)
+//             count++;
+//     }
+//     fin.close();
+
+//     cout << "Количество удвоенных нечётных чисел: " << count << endl;
+//     return 0;
+// }
+
+// #include  <iostream>
+// using namespace std;
+// int main() {
+//     int n;
+//     cin >> n;
+//     int sum = 0, j = 0;
+//     for (int i = 1; i <= n; i++) {
+//         sum += i * i;
+//         if (i % 10 == 0) {
+//             j++;
+//         }
+//     }
+//     cout << sum << endl;
+//     cout << "kolichestvo nulevix chisel: " << j << endl;
+//     return 0;
+// }
+
+// #include <iostream>
+// using namespace std;
+
+// int main() {
+//     int n, d = 2;
+//     cin >> n;
+//     int count = 0;
+//     int sobDel = 0;
+//     if (n >= 4) {
+//         do {
+//             if (n % d == 0) {
+//                 count++;
+//                 sobDel = d;
+//             }
+//             d++;
+//         } while (d <= n / 2);
+//     }
+//     if (count == 0) {
+//         cout << "Chislo " << n << " prostoe" << endl;
+//     } else {
+//         cout << "Naibolshiy sobstvenniy delitel: " << sobDel << endl;
+//         cout << "Kolichestvo sobstvenix deliteley: " << count << endl;
+//     }
+//     return 0;
+// }
+
+// #include <iostream>
+// using namespace std;
+
+// int main(){
+//     int a = 100;
+//     int *p_a = &a;
+//     cout<<"\n a="<< a;
+//     cout<<"\n a="<< *p_a;
+//     *p_a = 50;
+//     cout<<"\n a="<< *p_a;
+//     p_a = NULL;
+//     cout <<"\n"<<p_a;
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <stdlib.h>
+// using namespace std;
+
+// int main() {
+//     const int n = 10;
+//     int A[n];
+//     srand(time(0));
+//     for (int i = 0; i < n; i++){
+//         A[i] = rand() % 21;
+//         cout << "\t" << A[i];
+//     }
+//     int ch = 0;
+//     for(int i = 0; i < n; i++){
+//         if(A[i] % 2 == 0){
+//             ch++;
+//         }
+
+//     }
+//     cout << "\nKolichestvo chetnyh chisel: " << ch << endl;
+//     return 0;
+// }
+
