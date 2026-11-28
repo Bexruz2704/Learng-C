@@ -560,3 +560,77 @@
 //     return 0;
 // }
 
+// #include <iostream>
+
+// using namespace std;
+// double y(double a, double b, double x) {
+//     return a * x + b;
+// }
+// int main() {
+//     double a, b, x;
+//     cin >> a >> b >> x;
+//     double result = y(a, b, x);
+//     cout << "y=" << result << endl;
+
+//     return 0;
+// }
+
+// #include <iostream>
+
+// using namespace std;
+
+// void doublee(int a) {
+//     if (a > 1) {
+//         doublee(a / 2);   
+//     }
+//     cout << a % 2;       
+// }
+
+// int main() {
+//     int a;
+//     cin >> a;
+
+//     doublee(a);
+//     cout << endl;
+
+//     return 0;
+// }
+
+// #include <iostream>
+
+// using namespace std;
+
+// int recurse(int n) {
+//     if (n < 10) {
+//         return n;                         
+//     }
+//     return (n % 10) * recurse(n / 10);  
+// }
+
+// int main() {
+//     int n;
+//     cin >> n;
+
+//     cout << recurse(n) << endl;
+
+//     return 0;
+// }
+
+// #include <iostream>
+// using namespace std;
+// int square(int x) {
+//     return x * x;
+// }
+// int sum(int n) {
+//     if (n <= 1) {
+//         return n;              
+//     }
+//     return square(n) + sum(n - 1);      
+// }
+// int main() {
+//     int a;
+//     cin >> a;
+//     cout << sum(a) << endl;
+//     return 0;
+// }
+
