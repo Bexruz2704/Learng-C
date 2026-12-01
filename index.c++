@@ -1,4 +1,4 @@
-// #include <iostream>
+﻿// #include <iostream>
 // #include <cmath>
 // using namespace std;
 // int main() {
@@ -634,3 +634,176 @@
 //     return 0;
 // }
 
+// #include <iostream>
+// using namespace std;
+
+// int sumTo(int n) {
+//     int sum = 0;
+//     for (int i = 1; i <= n; i++) {
+//         sum += i;
+//     }
+//     return sum;
+// }
+// int main() {
+//     int n;
+//     cout << "Vvedite razmer massiva:";
+//     cin >> n;
+
+//     int a[n], b[n];
+//     cout << "Vvedite " << n << " elementov massiva a:" << endl;
+//     for (int i = 0; i < n; i++) {
+//         cin >> a[i];
+//         b[i] = sumTo(a[i]);  
+//     }
+//     for (int i = 0; i < n; i++) {
+//         cout << b[i];
+//         if (i < n - 1) cout << ", ";
+//     }
+
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <cstdlib>
+// #include <ctime>
+// using namespace std;
+
+// const int N = 10;
+// void inputMatrix(int a[N][N], int n) {
+//     for (int i = 0; i < n; i++)
+//         for (int j = 0; j < n; j++)
+//             a[i][j] = rand() % 9 + 1;
+// }
+// void rotate90(int a[N][N], int b[N][N], int n) {
+//     for (int i = 0; i < n; i++)
+//         for (int j = 0; j < n; j++)
+//             b[j][n - 1 - i] = a[i][j];
+// }
+// void printMatrix(int a[N][N], int n) {
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < n; j++)
+//             cout << a[i][j] << " ";
+//         cout << endl;
+//     }
+// }
+// int main() {
+//     srand(time(0));
+
+//     int n;
+//     cout << "Vvedite razmer matritsy (ne bolshe " << N << "): ";
+//     cin >> n;
+
+//     int a[N][N], b[N][N];
+
+//     inputMatrix(a, n);
+//     rotate90(a, b, n);
+
+//     cout << "Ishodnaya matritsa:" << endl;
+//     printMatrix(a, n);
+
+//     cout << "Povorotnaya matritsa:" << endl;
+//     printMatrix(b, n);
+
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <fstream>
+// #include <windows.h>
+// using namespace std;
+
+// int main() {
+//     SetConsoleOutputCP(CP_UTF8);
+//     ifstream f("f.txt");
+//     if (!f) {
+//         ofstream create("f.txt");
+//         create.close();
+//         cout << "Файл f.txt создан. Откройте его, впишите числа и запустите программу снова." << endl;
+//         return 0;
+//     }
+//     int x, count = 0;
+//     while (f >> x) {
+//         if (x % 2 == 0 && (x / 2) % 2 != 0) count++;
+//     }
+//     f.close();
+//     cout << "Количество удвоенных нечётных чисел: " << count << endl;
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <string>
+// #include <windows.h>
+// using namespace std;
+
+// bool isSeparator(char c) {
+//     return c == ' ' || c == ',' || c == '.';
+// }
+// int main() {
+//     SetConsoleOutputCP(CP_UTF8);
+//     string s;
+//     cout << "Введите строку: ";
+//     getline(cin, s);
+//     int words = 0;
+//     bool inWord = false;
+//     for (size_t i = 0; i < s.length(); i++) {
+//         if (!isSeparator(s[i])) {
+//             if (!inWord) {
+//                 words++;
+//                 inWord = true;
+//             }
+//         } else {
+//             inWord = false;
+//         }
+//     }
+//     cout << "Число слов: " << words << endl;
+//     return 0;
+// }
+
+// #include <iostream>
+// using namespace std;
+// int main() {
+//     char c;
+//     for (int i = 0; i <= 256; i++) {
+//         c=(char)i;
+//         cout << c << "\t" << i << endl;
+//     }
+    
+//     return 0;
+// }
+
+
+// #include <iostream>
+// #include <cctype>
+// using namespace std;
+// int main() {
+//     char A[100];
+//     int bukva=0, probel=0, sifra=0;
+//     cin.getline(A, 100);
+//     for (int i = 0; A[i]!='\0'; i++){
+//         if(isalpha(A[i])) bukva++;
+//         if(isdigit(A[i])) sifra++;
+//         if(isspace(A[i])) probel++;
+//     }
+//     cout<<bukva<<endl;
+//     cout << sifra << endl;
+//     cout << probel << endl;
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <cctype>
+// using namespace std;
+// int main() {
+//     char A[100];
+//     int bukva=0, probel=0, sifra=0;
+//     cin.getline(A, 100);
+//     for (int i = 0; A[i]!='\0'; i++){
+//         if(isalpha(A[i])) bukva++;
+//         if(isdigit(A[i])) sifra++;
+//         if(isspace(A[i])) probel++;
+//     }
+//     cout << bukva << endl;
+//     cout << sifra << endl;
+//     cout << probel << endl;
+//     return 0;
+// }
