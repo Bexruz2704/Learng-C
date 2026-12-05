@@ -807,3 +807,77 @@
 //     cout << probel << endl;
 //     return 0;
 // }
+// #include <iostream>
+// #include <cstdio>
+// #include <cstdlib>
+// #include <ctime>
+// #include <windows.h>
+
+// using namespace std;
+
+// const int N = 18;
+
+// int main()
+// {
+//     SetConsoleOutputCP(CP_UTF8);
+//     FILE *f1, *f2;
+//     int x, count = 0;
+//     double product = 1.0;
+//     srand((unsigned)time(NULL));
+//     // 1. Создаём первый файл (фамилия)
+//     f1 = fopen("familiya.txt", "w");
+//     if (f1 == NULL) {
+//         cout << "Ошибка создания файла familiya.txt" << endl;
+//         return 1;
+//     }
+//     for (int i = 0; i < N; i++)
+//         fprintf(f1, "%d ", rand() % 51 - 25);   // число из [-25; 25]
+//     fclose(f1);
+//     // 2. Выводим содержимое 1-го файла
+//     f1 = fopen("familiya.txt", "r");
+//     if (f1 == NULL) {
+//         cout << "Ошибка открытия файла familiya.txt" << endl;
+//         return 1;
+//     }
+//     cout << "Файл 1 (familiya.txt):" << endl;
+//     while (fscanf(f1, "%d", &x) == 1)
+//         cout << x << " ";
+//     cout << endl << endl;
+//     fclose(f1);
+//     // 3. Читаем 1-й файл, пишем во 2-й (имя)
+//     f1 = fopen("familiya.txt", "r");
+//     f2 = fopen("imya.txt", "w");
+//     if (f1 == NULL || f2 == NULL) {
+//         cout << "Ошибка работы с файлами" << endl;
+//         return 1;
+//     }
+//     // первая строка: отрицательные элементы
+//     while (fscanf(f1, "%d", &x) == 1) {
+//         if (x < 0) {
+//             fprintf(f2, "%d ", x);
+//             product *= x;
+//             count++;
+//         }
+//     }
+//     fprintf(f2, "\n");
+//     // вторая строка: текст и произведение
+//     if (count > 0)
+//         fprintf(f2, "Произведение: %.0f\n", product);
+//     else
+//         fprintf(f2, "Произведение: отрицательных чисел нет\n");
+//     fclose(f1);
+//     fclose(f2);
+//     // 4. Выводим содержимое 2-го файла
+//     f2 = fopen("imya.txt", "r");
+//     if (f2 == NULL) {
+//         cout << "Ошибка открытия файла imya.txt" << endl;
+//         return 1;
+//     }
+//     cout << "Файл 2 (imya.txt):" << endl;
+//     int c;
+//     while ((c = fgetc(f2)) != EOF)
+//         cout << (char)c;
+//     fclose(f2);
+
+//     return 0;
+// }
