@@ -881,3 +881,64 @@
 
 //     return 0;
 // }
+
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <ctime>
+#include <string>
+#include <windows.h>
+using namespace std;
+
+// Вывод содержимого файла на экран
+void printFile(const string &name)
+{
+    ifstream f(name);
+    string line;
+    while (getline(f, line))
+        cout << line << endl;
+}
+
+int main(){
+    SetConsoleOutputCP(CP_UTF8);
+    string file1 = "Familiya.txt";
+    string file2 = "Imya.txt";
+
+    srand(time(0));
+
+    ofstream out1(file1);
+    for (int i = 0; i < 18; i++)
+        out1 << rand() % 51 - 25 << " ";
+    out1.close();
+
+    cout << "Содержимое файла " << file1 << ":" << endl;
+    printFile(file1);
+
+    ifstream in(file1);
+    ofstream out2(file2);
+
+    int x, count = 0;
+    long long prod = 1;
+
+    while (in >> x) {
+        if (x < 0) {
+            out2 << x << " ";
+            prod *= x;
+            count++;
+        }
+    }
+
+    out2 << "\nПроизведение: ";
+    if (count > 0)
+        out2 << prod;
+    else
+        out2 << "отрицательных чисел нет";
+
+    in.close();
+    out2.close();
+
+    cout << "\nСодержимое файла " << file2 << ":" << endl;
+    printFile(file2);
+
+    return 0;
+}
