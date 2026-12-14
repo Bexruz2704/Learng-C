@@ -1095,3 +1095,27 @@
 //     return 0;
 // }
 
+// #include <iostream>
+// #include <string>
+// #include <windows.h>
+// using namespace std;
+
+// class Test {
+//     private:
+//         int a;
+//     public:
+//         int ret() {
+//             cin >> a;
+//             int b = a;
+//             return b;
+//         }
+//     };
+// int main() {
+//     SetConsoleOutputCP(CP_UTF8);
+//     Test t;
+//     cout << "Введите число: ";
+//     int value = t.ret();
+//     cout << "Вы ввели: " << value << endl;
+//     return 0;
+// };
+
