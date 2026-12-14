@@ -882,63 +882,216 @@
 //     return 0;
 // }
 
-#include <iostream>
-#include <fstream>
-#include <cstdlib>
-#include <ctime>
-#include <string>
-#include <windows.h>
-using namespace std;
+// #include <iostream>
+// #include <fstream>
+// #include <cstdlib>
+// #include <ctime>
+// #include <string>
+// #include <windows.h>
+// using namespace std;
 
-// Вывод содержимого файла на экран
-void printFile(const string &name)
-{
-    ifstream f(name);
-    string line;
-    while (getline(f, line))
-        cout << line << endl;
-}
+// void printFile(const string &name)
+// {
+//     ifstream f(name);
+//     string line;
+//     while (getline(f, line))
+//         cout << line << endl;
+// }
 
-int main(){
-    SetConsoleOutputCP(CP_UTF8);
-    string file1 = "Familiya.txt";
-    string file2 = "Imya.txt";
+// int main(){
+//     SetConsoleOutputCP(CP_UTF8);
+//     string file1 = "Familiya.txt";
+//     string file2 = "Imya.txt";
 
-    srand(time(0));
+//     srand(time(0));
 
-    ofstream out1(file1);
-    for (int i = 0; i < 18; i++)
-        out1 << rand() % 51 - 25 << " ";
-    out1.close();
+//     ofstream out1(file1);
+//     for (int i = 0; i < 18; i++)
+//         out1 << rand() % 51 - 25 << " ";
+//     out1.close();
 
-    cout << "Содержимое файла " << file1 << ":" << endl;
-    printFile(file1);
+//     cout << "Содержимое файла " << file1 << ":" << endl;
+//     printFile(file1);
 
-    ifstream in(file1);
-    ofstream out2(file2);
+//     ifstream in(file1);
+//     ofstream out2(file2);
 
-    int x, count = 0;
-    long long prod = 1;
+//     int x, count = 0;
+//     long long prod = 1;
 
-    while (in >> x) {
-        if (x < 0) {
-            out2 << x << " ";
-            prod *= x;
-            count++;
-        }
-    }
+//     while (in >> x) {
+//         if (x < 0) {
+//             out2 << x << " ";
+//             prod *= x;
+//             count++;
+//         }
+//     }
 
-    out2 << "\nПроизведение: ";
-    if (count > 0)
-        out2 << prod;
-    else
-        out2 << "отрицательных чисел нет";
+//     out2 << "\nПроизведение: ";
+//     if (count > 0)
+//         out2 << prod;
+//     else
+//         out2 << "отрицательных чисел нет";
 
-    in.close();
-    out2.close();
+//     in.close();
+//     out2.close();
 
-    cout << "\nСодержимое файла " << file2 << ":" << endl;
-    printFile(file2);
+//     cout << "\nСодержимое файла " << file2 << ":" << endl;
+//     printFile(file2);
 
-    return 0;
-}
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <cstdlib>
+// #include <ctime>
+// #include <windows.h>
+// using namespace std;
+
+// void quickSort(int **a, int *sum, int left, int right){
+//     int i = left, j = right;
+//     int pivot = sum[(left + right) / 2]; 
+
+//     while (i <= j) {
+//         while (sum[i] < pivot) i++;
+//         while (sum[j] > pivot) j--;
+//         if (i <= j) {
+//             swap(sum[i], sum[j]);   
+//             swap(a[i], a[j]);   
+//             i++;
+//             j--;
+//         }
+//     }
+//     if (left < j)  quickSort(a, sum, left, j);
+//     if (i < right) quickSort(a, sum, i, right);
+// }
+
+// void printMatrix(int **a, int *sum, int n, int m){
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++)
+//             cout << a[i][j] << "\t";
+//         cout << "| сумма = " << sum[i] << endl;
+//     }
+// }
+
+// int main() {
+//     SetConsoleOutputCP(CP_UTF8);
+//     int n, m;
+//     cout << "Количество строк n: ";
+//     cin >> n;
+//     cout << "Количество столбцов m: ";
+//     cin >> m;
+
+//     int **a = new int*[n];
+//     for (int i = 0; i < n; i++)
+//         a[i] = new int[m];
+
+//     int *sum = new int[n];
+
+//     int mode;
+//     cout << "Заполнить: 1 - вручную, 2 - случайно: ";
+//     cin >> mode;
+//     srand(time(0));
+
+//     for (int i = 0; i < n; i++)
+//         for (int j = 0; j < m; j++) {
+//             if (mode == 1) {
+//                 cout << "a[" << i << "][" << j << "] = ";
+//                 cin >> a[i][j];
+//             } else {
+//                 a[i][j] = rand() % 21 - 10;   // от -10 до 10
+//             }
+//         }
+
+//     for (int i = 0; i < n; i++) {
+//         sum[i] = 0;
+//         for (int j = 0; j < m; j++)
+//             sum[i] += a[i][j];
+//     }
+
+//     cout << "\nИсходная матрица:\n";
+//     printMatrix(a, sum, n, m);
+
+//     quickSort(a, sum, 0, n - 1);
+
+//     cout << "\nПосле сортировки по возрастанию суммы строк:\n";
+//     printMatrix(a, sum, n, m);
+
+//     for (int i = 0; i < n; i++)
+//         delete[] a[i];
+//     delete[] a;
+//     delete[] sum;
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <string>
+// #include <windows.h>
+// using namespace std;
+
+// class Time {
+// private:
+//     int hours, minutes, seconds;
+
+// public:
+//     Time(int h = 0, int m = 0, int s = 0) {
+//         set(h, m, s);
+//     }
+//     void set(int h, int m, int s) {
+//         if (h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59) {
+//             cout << "Ошибка: неверное время, установлено 00:00:00" << endl;
+//             h = m = s = 0;
+//         }
+//         hours = h;
+//         minutes = m;
+//         seconds = s;
+//     }
+//     string partOfDay() const {
+//         if (hours >= 6 && hours < 12)  return "утро";
+//         if (hours >= 12 && hours < 18) return "день";
+//         if (hours >= 18 && hours < 23) return "вечер";
+//         return "ночь";
+//     }
+//     void decrease15() {
+//         int total = hours * 3600 + minutes * 60 + seconds;
+//         total -= 15;
+//         if (total < 0)
+//             total += 24 * 3600;      // переход через полночь
+//         hours = total / 3600;
+//         minutes = (total % 3600) / 60;
+//         seconds = total % 60;
+//     }
+//     string toString() const {
+//         string h = (hours < 10 ? "0" : "") + to_string(hours);
+//         string m = (minutes < 10 ? "0" : "") + to_string(minutes);
+//         string s = (seconds < 10 ? "0" : "") + to_string(seconds);
+//         return h + ":" + m + ":" + s + " (" + partOfDay() + ")";
+//     }
+// };
+
+// int main() {
+//     SetConsoleOutputCP(CP_UTF8);
+//     Time t1(8, 30, 10);
+//     Time t2(0, 0, 10);
+//     Time t3(23, 15, 0);
+
+//     Time arr[3] = { t1, t2, t3 };
+//     for (int i = 0; i < 3; i++) {
+//         cout << "Время " << i + 1 << ": " << arr[i].toString() << endl;
+//         arr[i].decrease15();
+//         cout << "  после уменьшения на 15 сек: " << arr[i].toString() << endl;
+//     }
+
+//     int h, m, s;
+//     cout << "\nВведите часы, минуты, секунды: ";
+//     cin >> h >> m >> s;
+
+//     Time t4;
+//     t4.set(h, m, s);
+//     cout << "Вы ввели: " << t4.toString() << endl;
+//     t4.decrease15();
+//     cout << "После уменьшения на 15 сек: " << t4.toString() << endl;
+
+//     return 0;
+// }
+
